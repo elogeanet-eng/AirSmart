@@ -1,0 +1,22 @@
+// Patch pour afficher le nom de l'utilisateur dans HomeScreen
+// À ajouter après la ligne 15 dans HomeScreen.js
+
+// Debug: Afficher les données utilisateur
+console.log('=== DEBUG HOMESCREEN ===');
+console.log('User object:', user);
+console.log('personalInfo:', user?.personalInfo);
+console.log('firstName:', user?.personalInfo?.firstName);
+console.log('=======================');
+
+// Fonction helper pour obtenir le prénom
+const getUserName = () => {
+    if (user?.personalInfo?.firstName) {
+        return user.personalInfo.firstName;
+    }
+    if (user?.firstName) {
+        return user.firstName;
+    }
+    return 'Utilisateur';
+};
+
+// Utiliser getUserName() au lieu de l'expression inline à la ligne 60
